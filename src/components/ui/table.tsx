@@ -1,23 +1,15 @@
 import * as React from 'react';
 import { cn } from '@/utils/cn';
 
-export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
-  variant?: 'default' | 'striped';
-}
+export type TableProps = React.TableHTMLAttributes<HTMLTableElement>;
 
-export const Table = React.forwardRef<HTMLTableElement, TableProps>(
-  ({ className, variant = 'default', ...props }, ref) => {
-    return (
-      <div className="w-full overflow-auto rounded-lg border border-neutral-200">
-        <table
-          ref={ref}
-          className={cn('w-full caption-bottom text-sm', className)}
-          {...props}
-        />
-      </div>
-    );
-  }
-);
+export const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, ...props }, ref) => {
+  return (
+    <div className="w-full overflow-auto rounded-lg border border-neutral-200">
+      <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
+    </div>
+  );
+});
 
 Table.displayName = 'Table';
 

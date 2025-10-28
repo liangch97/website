@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@/utils/cn';
 
 const buttonVariants = {
@@ -45,6 +46,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   leadingIcon?: React.ReactNode;
   trailingIcon?: React.ReactNode;
   loading?: boolean;
+  asChild?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -58,14 +60,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled,
       loading,
       children,
+      asChild = false,
+      type = 'button',
       ...props
     },
     ref
   ) => {
     const isDisabled = disabled || loading;
+    const Component = asChild ? Slot : 'button';
 
     return (
-      <button
+      <Component
         ref={ref}
         className={cn(
           buttonVariants[variant].base,
@@ -74,7 +79,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           isDisabled && 'cursor-not-allowed opacity-70',
           className
         )}
-        disabled={isDisabled}
+        type={asChild ? undefined : type}
+        disabled={asChild ? undefined : isDisabled}
         aria-busy={loading ? 'true' : undefined}
         {...props}
       >
@@ -87,7 +93,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {!loading && leadingIcon ? <span className="flex-shrink-0">{leadingIcon}</span> : null}
         <span>{children}</span>
         {trailingIcon ? <span className="flex-shrink-0">{trailingIcon}</span> : null}
-      </button>
+      </Component>
     );
   }
 );

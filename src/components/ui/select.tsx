@@ -21,7 +21,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     },
     ref
   ) => {
-    const selectId = id || React.useId();
+    const generatedId = React.useId();
+    const selectId = id ?? generatedId;
     const hasError = Boolean(error);
     const errorId = `${selectId}-error`;
     const helperId = `${selectId}-helper`;

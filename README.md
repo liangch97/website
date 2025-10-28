@@ -17,6 +17,7 @@ This design system provides a comprehensive set of reusable components that are:
 - **TypeScript** - Type safety and better DX
 - **Tailwind CSS** - Utility-first styling
 - **Vite** - Fast development and build tooling
+- **React Router v6** - Client-side routing and navigation
 - **Storybook** (optional) - Component documentation
 
 ## Installation & Setup
@@ -25,6 +26,18 @@ This design system provides a comprehensive set of reusable components that are:
 npm install
 npm run dev
 ```
+
+## Account Experience
+
+The project now includes a full authenticated account experience covering profile management, order history, and order detail pages. Key features:
+
+- Login flow with protected routes backed by a lightweight auth context
+- Profile page with editable personal information, shipping address, and password update tabs
+- Order history table with status badges, search, filtering, and sorting
+- Detailed order view showcasing items, totals, shipping details, and a status timeline
+- Loading and error states across all data-fetching views for resilient UX
+
+See [`ACCOUNT_PAGES.md`](./ACCOUNT_PAGES.md) for a deep dive into the new account area architecture and capabilities.
 
 ## Design Tokens
 

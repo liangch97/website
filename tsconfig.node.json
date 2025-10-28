@@ -4,8 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
-    "emitDeclarationOnly": false,
-    "noEmit": true
+    "skipLibCheck": true
   },
   "include": ["vite.config.ts", "stories"]
 }
