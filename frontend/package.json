@@ -1,0 +1,26 @@
+{
+  "name": "@aurora/frontend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Frontend web application for the Aurora Platform",
+  "scripts": {
+    "dev": "echo \"[placeholder] Start frontend dev server (implement with Next.js).\"",
+    "build": "echo \"[placeholder] Build frontend for production.\"",
+    "start": "echo \"[placeholder] Start production frontend server.\"",
+    "lint": "echo \"[placeholder] Run frontend linting.\"",
+    "lint:fix": "echo \"[placeholder] Run frontend linting with auto-fix.\"",
+    "format": "echo \"[placeholder] Format frontend source files.\"",
+    "typecheck": "echo \"[placeholder] Run TypeScript type checks for frontend.\"",
+    "test": "echo \"[placeholder] Run frontend unit tests.\"",
+    "test:watch": "echo \"[placeholder] Run frontend tests in watch mode.\"",
+    "test:coverage": "echo \"[placeholder] Generate frontend test coverage report.\"",
+    "test:e2e": "echo \"[placeholder] Run end-to-end tests.\"",
+    "test:e2e:ui": "echo \"[placeholder] Run end-to-end tests with UI.\"",
+    "analyze": "echo \"[placeholder] Analyze bundle size.\"",
+    "cypress:open": "echo \"[placeholder] Open Cypress UI.\"",
+    "cypress:run": "echo \"[placeholder] Run Cypress tests headless.\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
