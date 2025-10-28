@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+*.log
+.vite
+storybook-static
+dist
+.vscode
+coverage
+tmp
+yarn.lock
+pnpm-lock.yaml

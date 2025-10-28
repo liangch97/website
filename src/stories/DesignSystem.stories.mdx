@@ -1,0 +1,194 @@
+import { Meta, Canvas, Story } from '@storybook/blocks';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Select } from '../components/ui/select';
+import { Textarea } from '../components/ui/textarea';
+import { Checkbox } from '../components/ui/checkbox';
+import { RadioGroup } from '../components/ui/radio-group';
+import { Switch } from '../components/ui/switch';
+import { Badge } from '../components/ui/badge';
+import { Alert, AlertTitle, AlertDescription } from '../components/ui/alert';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from '../components/ui/card';
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+  TableCaption,
+} from '../components/ui/table';
+import { Skeleton } from '../components/ui/skeleton';
+import { Pagination } from '../components/ui/pagination';
+import { Breadcrumb } from '../components/ui/breadcrumb';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs';
+
+<Meta title="Foundation/Overview" />
+
+# UI Design System
+
+A cohesive set of accessible, responsive, and reusable UI components powered by Tailwind CSS.
+
+## Buttons
+
+<Canvas>
+  <Story name="Buttons">
+    <div className="flex flex-wrap gap-3">
+      <Button variant="solid">Solid</Button>
+      <Button variant="subtle">Subtle</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Delete</Button>
+      <Button variant="link">Link</Button>
+    </div>
+  </Story>
+</Canvas>
+
+## Form Controls
+
+<Canvas>
+  <Story name="Form Elements">
+    <div className="grid max-w-lg gap-4">
+      <Input label="Email" placeholder="you@example.com" helperText="We'll never share." />
+      <Textarea label="Message" placeholder="Tell us something" />
+      <Select label="Role" defaultValue="">
+        <option value="" disabled>
+          Select role
+        </option>
+        <option value="designer">Designer</option>
+        <option value="developer">Developer</option>
+      </Select>
+      <Checkbox label="Subscribe" helperText="Monthly updates" />
+      <RadioGroup
+        label="Plan"
+        value="standard"
+        options={[
+          { value: 'standard', label: 'Standard', description: 'Starter features' },
+          { value: 'pro', label: 'Pro', description: 'Advanced toolkit' },
+        ]}
+      />
+      <Switch label="Notifications" description="Receive email alerts" checked />
+    </div>
+  </Story>
+</Canvas>
+
+## Feedback
+
+<Canvas>
+  <Story name="Alerts & Status">
+    <div className="space-y-4">
+      <Alert>
+        <AlertTitle>Reminder</AlertTitle>
+        <AlertDescription>Update your profile to increase visibility.</AlertDescription>
+      </Alert>
+      <Alert variant="success">
+        <AlertTitle>Success</AlertTitle>
+        <AlertDescription>Profile updated successfully.</AlertDescription>
+      </Alert>
+      <div className="flex gap-3">
+        <Badge>Default</Badge>
+        <Badge variant="success">Success</Badge>
+        <Badge variant="warning">Warning</Badge>
+      </div>
+      <div className="flex gap-3">
+        <Skeleton className="h-20 w-32" />
+        <Skeleton className="h-20 w-32" />
+        <Skeleton className="h-20 w-32" />
+      </div>
+    </div>
+  </Story>
+</Canvas>
+
+## Cards
+
+<Canvas>
+  <Story name="Card">
+    <Card className="max-w-lg">
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Supporting description for additional context.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        Extend the base card with form controls, lists, or media content.
+      </CardContent>
+      <CardFooter className="justify-end gap-2">
+        <Button variant="outline">Cancel</Button>
+        <Button>Confirm</Button>
+      </CardFooter>
+    </Card>
+  </Story>
+</Canvas>
+
+## Data Display
+
+<Canvas>
+  <Story name="Table">
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Name</TableHead>
+          <TableHead>Role</TableHead>
+          <TableHead>Status</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Jane Cooper</TableCell>
+          <TableCell>Product Manager</TableCell>
+          <TableCell>
+            <Badge variant="success">Active</Badge>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Devon Lane</TableCell>
+          <TableCell>Engineer</TableCell>
+          <TableCell>
+            <Badge variant="warning">Pending</Badge>
+          </TableCell>
+        </TableRow>
+      </TableBody>
+      <TableCaption>Team roster</TableCaption>
+    </Table>
+  </Story>
+</Canvas>
+
+## Navigation
+
+<Canvas>
+  <Story name="Breadcrumb & Pagination">
+    <div className="space-y-3">
+      <Breadcrumb
+        items={[
+          { label: 'Dashboard', href: '#' },
+          { label: 'Projects', href: '#' },
+          { label: 'Design System', current: true },
+        ]}
+      />
+      <Pagination page={2} total={50} pageSize={10} onPageChange={() => {}} />
+    </div>
+  </Story>
+</Canvas>
+
+## Tabs
+
+<Canvas>
+  <Story name="Tabs">
+    <Tabs defaultValue="overview">
+      <TabsList>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="tasks">Tasks</TabsTrigger>
+        <TabsTrigger value="files">Files</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Overview content</TabsContent>
+      <TabsContent value="tasks">Tasks content</TabsContent>
+      <TabsContent value="files">Files content</TabsContent>
+    </Tabs>
+  </Story>
+</Canvas>
