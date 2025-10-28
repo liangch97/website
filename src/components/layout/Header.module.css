@@ -35,14 +35,38 @@
   gap: 1.5rem;
 }
 
-.navLink {
+.navLink,
+.cartLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 500;
   color: var(--color-text-secondary);
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
+  position: relative;
 }
 
-.navLink:hover {
+.navLink:hover,
+.cartLink:hover {
   color: var(--color-text-primary);
+  transform: translateY(-1px);
+}
+
+.cartBadge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (max-width: 768px) {
