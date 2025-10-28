@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/hooks/useAuth';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { validateEmail, validateRequired } from '@/utils/validation';
 import {
   Alert,
   AlertDescription,
@@ -20,8 +21,10 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [serverError, setServerError] = useState('');
 
   if (isAuthenticated) {
     return <Navigate to="/account/profile" replace />;
@@ -29,18 +32,30 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setServerError('');
+
+    const emailValidation = validateEmail(email);
+    const passwordValidation = validateRequired(password, 'Password');
+
+    setEmailError(emailValidation.error ?? '');
+    setPasswordError(passwordValidation.error ?? '');
+
+    if (!emailValidation.isValid || !passwordValidation.isValid) {
+      return;
+    }
+
     setIsLoading(true);
-    setError('');
 
     try {
       await login(email, password);
       navigate('/account/profile');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to login');
+      setServerError(err instanceof Error ? err.message : 'Failed to login');
     } finally {
       setIsLoading(false);
     }
   };
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
@@ -51,10 +66,10 @@ export default function LoginPage() {
             <CardDescription>Sign in to your account to continue</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {error && (
+            {serverError && (
               <Alert variant="danger">
                 <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
+                <AlertDescription>{serverError}</AlertDescription>
               </Alert>
             )}
 
@@ -62,25 +77,34 @@ export default function LoginPage() {
               label="Email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setEmailError('');
+                setServerError('');
+              }}
               placeholder="you@example.com"
+              error={emailError}
               required
             />
             <Input
               label="Password"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setPasswordError('');
+                setServerError('');
+              }}
               placeholder="Enter your password"
+              error={passwordError}
               required
             />
 
             <Alert variant="info">
-              <AlertTitle>Demo Credentials</AlertTitle>
+              <AlertTitle>Secure Sign-In</AlertTitle>
               <AlertDescription>
-                <strong>Email:</strong> alex.taylor@example.com
-                <br />
-                <strong>Password:</strong> password
+                For your security, never share your credentials. We'll keep your session
+                active on this device until you choose to sign out.
               </AlertDescription>
             </Alert>
           </CardContent>
@@ -89,7 +113,10 @@ export default function LoginPage() {
               Sign in
             </Button>
             <p className="text-center text-sm text-neutral-600">
-              Don't have an account? Contact support to sign up.
+              Don't have an account yet?{' '}
+              <Link to="/register" className="font-medium text-primary-600 hover:text-primary-700">
+                Create one now
+              </Link>
             </p>
           </CardFooter>
         </form>

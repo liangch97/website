@@ -1,13 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, ReactNode, useEffect, useState } from 'react';
-import { User, UpdateProfileData, ChangePasswordData } from '@/types';
-import { mockUser } from '@/lib/mockData';
+import { User, UpdateProfileData, ChangePasswordData, RegisterData } from '@/types';
+import { authApi } from '@/lib/api/auth';
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (data: RegisterData) => Promise<void>;
   logout: () => void;
   updateProfile: (data: UpdateProfileData) => Promise<void>;
   changePassword: (data: ChangePasswordData) => Promise<void>;
@@ -24,61 +25,44 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const storedAuth = localStorage.getItem('auth');
-    if (storedAuth) {
-      const { user } = JSON.parse(storedAuth);
-      setUser(user);
-    }
-    setIsLoading(false);
+    const initAuth = async () => {
+      try {
+        const currentUser = await authApi.getCurrentUser();
+        setUser(currentUser);
+      } catch (error) {
+        console.error('Failed to restore session', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    initAuth();
   }, []);
 
   const login = async (email: string, password: string) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    if (email === mockUser.email && password === 'password') {
-      const authData = { user: mockUser };
-      localStorage.setItem('auth', JSON.stringify(authData));
-      setUser(mockUser);
-    } else {
-      throw new Error('Invalid email or password');
-    }
+    const { user } = await authApi.login(email, password);
+    setUser(user);
   };
 
-  const logout = () => {
-    localStorage.removeItem('auth');
+  const register = async (data: RegisterData) => {
+    const { user } = await authApi.register(data);
+    setUser(user);
+  };
+
+  const logout = async () => {
+    await authApi.logout();
     setUser(null);
   };
 
   const updateProfile = async (data: UpdateProfileData) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    if (!user) {
-      throw new Error('Not authenticated');
-    }
-
-    const updatedUser: User = {
-      ...user,
-      name: data.name ?? user.name,
-      phone: data.phone ?? user.phone,
-      address: data.address ?? user.address,
-    };
-
-    const authData = { user: updatedUser };
-    localStorage.setItem('auth', JSON.stringify(authData));
+    const updatedUser = await authApi.updateProfile(data);
     setUser(updatedUser);
   };
 
   const changePassword = async (data: ChangePasswordData) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    if (data.currentPassword !== 'password') {
-      throw new Error('Current password is incorrect');
-    }
-
-    if (data.newPassword.length < 8) {
-      throw new Error('New password must be at least 8 characters');
-    }
+    await authApi.changePassword(data);
   };
+
 
   return (
     <AuthContext.Provider
@@ -87,6 +71,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         isAuthenticated: !!user,
         isLoading,
         login,
+        register,
         logout,
         updateProfile,
         changePassword,

@@ -15,7 +15,7 @@ export default function LandingPage() {
               <Link to="/login">Sign in</Link>
             </Button>
             <Button asChild>
-              <Link to="/login">Go to Account</Link>
+              <Link to="/register">Get Started</Link>
             </Button>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function LandingPage() {
             </CardHeader>
             <CardContent>
               <Button asChild>
-                <Link to="/login">Access your account</Link>
+                <Link to="/register">Create your account</Link>
               </Button>
             </CardContent>
           </Card>
