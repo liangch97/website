@@ -76,6 +76,31 @@ export const productService = {
     );
   },
 
+  async getProductById(id: string): Promise<Product> {
+    const product = mockProducts.find((item) => item.id === id);
+
+    if (!product) {
+      throw new Error('Product not found.');
+    }
+
+    return simulateResponse(product);
+  },
+
+  async getRelatedProducts(productId: string, limit = 4): Promise<Product[]> {
+    const product = mockProducts.find((item) => item.id === productId);
+
+    if (!product) {
+      return simulateResponse([]);
+    }
+
+    const related = mockProducts
+      .filter((item) => item.category === product.category && item.id !== productId)
+      .sort((a, b) => b.popularity - a.popularity)
+      .slice(0, limit);
+
+    return simulateResponse(related);
+  },
+
   async getProducts(query: ProductQuery = {}): Promise<ProductCollection> {
     const pageSize = query.pageSize ?? DEFAULT_PAGE_SIZE;
     const page = query.page ?? 1;

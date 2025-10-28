@@ -4,14 +4,18 @@ export interface Product {
   description: string;
   price: number;
   image: string;
+  images?: string[];
   category: string;
   rating: number;
   ratingCount: number;
   inStock: boolean;
+  stock?: number;
   badges?: string[];
   featured?: boolean;
   createdAt: string;
   popularity: number;
+  longDescription?: string;
+  specifications?: Record<string, string>;
 }
 
 export interface CategorySummary {
@@ -44,4 +48,15 @@ export interface FetchState<T> {
   data: T | null;
   loading: boolean;
   error: string | null;
+}
+
+export interface CartItem {
+  productId: string;
+  product: Product;
+  quantity: number;
+}
+
+export interface Cart {
+  items: CartItem[];
+  total: number;
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Product } from '../types';
 import { Badge, Button, Card } from './design-system';
 import styles from './ProductListItem.module.css';
@@ -22,9 +23,11 @@ export const ProductListItem = ({ product }: ProductListItemProps) => {
 
           <div className={styles.priceBlock}>
             <p className={styles.price}>${product.price.toFixed(2)}</p>
-            <Button size="sm" variant="secondary" disabled={!product.inStock}>
-              {product.inStock ? 'View details' : 'Out of stock'}
-            </Button>
+            <Link to={`/product/${product.id}`}>
+              <Button size="sm" variant="secondary" disabled={!product.inStock}>
+                {product.inStock ? 'View details' : 'Out of stock'}
+              </Button>
+            </Link>
           </div>
         </div>
 
