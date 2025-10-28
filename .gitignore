@@ -1,0 +1,111 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Build output
+build/
+dist/
+.next/
+.nuxt/
+.out/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+*.sublime-workspace
+*.sublime-project
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# Prisma
+prisma/db.sqlite
+prisma/db.sqlite-journal
+
+# Docker
+Dockerfile.local
+.docker/
+
+# Misc
+.tmp/
+.temp/
+.cache/
+.eslintcache
+.stylelintcache
+
+# Backend
+backend/node_modules/
+backend/.env
+backend/.env.*
+backend/dist/
+backend/build/
+backend/prisma/.env
+backend/coverage/
+backend/logs/
+backend/uploads/
+
+# Frontend
+frontend/node_modules/
+frontend/.env
+frontend/.env.*
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/coverage/
+frontend/storybook-static/
+
+# Python (if backend uses Python)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env/
+.venv/
+venv/
+*.egg-info/
+
+# Go (if backend uses Go)
+bin/
+*.exe
+*.test
+*.out
+
+# Database
+*.db
+*.sqlite3
+
+# MacOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Desktop.ini
