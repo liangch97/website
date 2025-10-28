@@ -1,0 +1,38 @@
+{
+  "name": "aurora-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modern web platform with comprehensive user management and real-time features",
+  "scripts": {
+    "dev": "pnpm --filter ./backend... --filter ./frontend... -r --parallel run dev",
+    "dev:backend": "pnpm --filter ./backend... run dev",
+    "dev:frontend": "pnpm --filter ./frontend... run dev",
+    "build": "pnpm --filter ./backend... --filter ./frontend... -r run build",
+    "build:backend": "pnpm --filter ./backend... run build",
+    "build:frontend": "pnpm --filter ./frontend... run build",
+    "test": "pnpm --filter ./backend... --filter ./frontend... -r run test",
+    "test:backend": "pnpm --filter ./backend... run test",
+    "test:frontend": "pnpm --filter ./frontend... run test",
+    "lint": "pnpm --filter ./backend... --filter ./frontend... -r run lint",
+    "lint:fix": "pnpm --filter ./backend... --filter ./frontend... -r run lint:fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "typecheck": "pnpm --filter ./backend... --filter ./frontend... -r run typecheck",
+    "db:migrate": "pnpm --filter ./backend... run db:migrate",
+    "db:seed": "pnpm --filter ./backend... run db:seed",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

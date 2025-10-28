@@ -1,0 +1,65 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-10-28T00:00:00.000Z",
+  "__export_source": "aurora-platform",
+  "resources": [
+    {
+      "_id": "wrk_aurora",
+      "parentId": null,
+      "modified": 0,
+      "created": 0,
+      "_type": "workspace",
+      "name": "Aurora Platform API",
+      "description": "Insomnia workspace for interacting with the Aurora API"
+    },
+    {
+      "_id": "req_login",
+      "parentId": "wrk_aurora",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ baseUrl }}/auth/login",
+      "name": "Auth / Login",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_aurora",
+      "modified": 0,
+      "created": 0,
+      "name": "Base Environment",
+      "data": {
+        "baseUrl": "http://localhost:4000/api/v1",
+        "accessToken": ""
+      },
+      "dataPropertyOrder": {
+        "&": ["baseUrl", "accessToken"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 0,
+      "_type": "environment"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Aurora Platform API",
+    "version": "1.0.0",
+    "description": "Placeholder OpenAPI specification. Run `pnpm --filter ./backend... run docs` to regenerate."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api/v1",
+      "description": "Local development"
+    }
+  ],
+  "paths": {}
+}

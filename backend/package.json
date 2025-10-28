@@ -1,0 +1,31 @@
+{
+  "name": "@aurora/backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Backend API service for the Aurora Platform",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"[placeholder] Start backend dev server (implement in src/index.ts).\"",
+    "build": "echo \"[placeholder] Build backend application.\"",
+    "start": "node dist/index.js",
+    "lint": "echo \"[placeholder] Run backend linting.\"",
+    "lint:fix": "echo \"[placeholder] Run backend linting with auto-fix.\"",
+    "format": "echo \"[placeholder] Format backend source files.\"",
+    "typecheck": "echo \"[placeholder] Run TypeScript type checks for backend.\"",
+    "test": "echo \"[placeholder] Run backend unit tests.\"",
+    "test:watch": "echo \"[placeholder] Run backend tests in watch mode.\"",
+    "test:integration": "echo \"[placeholder] Run backend integration tests.\"",
+    "test:coverage": "echo \"[placeholder] Generate backend test coverage report.\"",
+    "db:migrate": "echo \"[placeholder] Run database migrations.\"",
+    "db:seed": "echo \"[placeholder] Seed database with sample data.\"",
+    "db:deploy": "echo \"[placeholder] Deploy database migrations.\"",
+    "db:test:reset": "echo \"[placeholder] Reset test database.\"",
+    "db:test:seed": "echo \"[placeholder] Seed test database.\"",
+    "docs": "echo \"[placeholder] Generate OpenAPI schema.\"",
+    "sdk:generate": "echo \"[placeholder] Generate TypeScript API client.\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
