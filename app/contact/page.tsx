@@ -1,23 +1,30 @@
 import Hero from '@/components/Hero'
 import ContactForm from '@/components/ContactForm'
+import { contactPageContent } from '@/content'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Connect with Aurora Labs to discuss your next project or partnership opportunity.',
+  title: contactPageContent.metadata.title,
+  description: contactPageContent.metadata.description,
 }
 
 export default function ContactPage() {
+  const { hero, details } = contactPageContent
+
   return (
     <>
       <Hero
-        title="Let's build what's next together"
-        subtitle="Share your project goals and we'll schedule a consultation to explore the possibilities."
-        secondaryCtaText="Call us at +1 (555) 123-4567"
-        secondaryCtaHref="tel:+15551234567"
+        title={hero.title}
+        subtitle={hero.subtitle}
+        ctaText={hero.primaryCta?.label}
+        ctaHref={hero.primaryCta?.href}
+        secondaryCtaText={hero.secondaryCta?.label}
+        secondaryCtaHref={hero.secondaryCta?.href}
+        backgroundStyle={hero.backgroundStyle}
       />
       <section className="section" aria-labelledby="contact-heading">
-        <div className="container"
+        <div
+          className="container"
           style={{
             display: 'grid',
             gap: 'var(--spacing-xl)',
@@ -27,12 +34,12 @@ export default function ContactPage() {
         >
           <div>
             <h2 id="contact-heading" style={{ fontSize: '2rem', fontWeight: 700, marginBottom: 'var(--spacing-sm)' }}>
-              Tell us about your project
+              {details.heading}
             </h2>
             <p style={{ color: 'var(--color-gray-600)', marginBottom: 'var(--spacing-md)' }}>
-              Complete the form and we’ll reach out within two business days. Prefer email? Contact us at{' '}
-              <a href="mailto:hello@auroralabs.com" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
-                hello@auroralabs.com
+              {details.description}{' '}
+              <a href={`mailto:${details.emailAddress}`} style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
+                {details.emailLinkLabel}
               </a>
               .
             </p>
@@ -44,12 +51,19 @@ export default function ContactPage() {
               }}
             >
               <div>
-                <strong>Headquarters</strong>
-                <p>1400 Market Street, Suite 200<br />San Francisco, CA 94103</p>
+                <strong>{details.address.label}</strong>
+                <p>
+                  {details.address.value.split('\n').map((line, index, lines) => (
+                    <span key={`${line}-${index}`}>
+                      {line}
+                      {index < lines.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
               </div>
               <div>
-                <strong>Office hours</strong>
-                <p>Monday to Friday · 9am – 6pm PT</p>
+                <strong>{details.officeHours.label}</strong>
+                <p>{details.officeHours.value}</p>
               </div>
             </div>
           </div>

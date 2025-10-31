@@ -1,18 +1,4 @@
-import { Testimonial } from '@/components/Testimonials'
-
-interface FeatureItem {
-  title: string
-  description: string
-  icon: string
-}
-
-interface PricingTierItem {
-  name: string
-  price: string
-  description: string
-  features: string[]
-  isPopular?: boolean
-}
+import { FeatureItem, PricingTierContent, TestimonialContent } from '../types'
 
 export const homeFeatures: FeatureItem[] = [
   {
@@ -37,7 +23,7 @@ export const homeFeatures: FeatureItem[] = [
   },
 ]
 
-export const services: FeatureItem[] = [
+export const servicesList: FeatureItem[] = [
   {
     title: 'Product discovery',
     description: 'Workshops, user research, and prototyping to validate ideas and align stakeholders.',
@@ -60,7 +46,7 @@ export const services: FeatureItem[] = [
   },
 ]
 
-export const testimonials: Testimonial[] = [
+export const testimonials: TestimonialContent[] = [
   {
     name: 'Maya Chen',
     role: 'VP of Digital',
@@ -81,7 +67,7 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
-export const pricingTiers: PricingTierItem[] = [
+export const pricingTiers: PricingTierContent[] = [
   {
     name: 'Starter',
     price: '$4,500',

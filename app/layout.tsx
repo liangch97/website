@@ -2,21 +2,15 @@ import './globals.css'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ReactNode } from 'react'
+import { siteContent } from '@/content'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Aurora Labs',
-    template: '%s | Aurora Labs',
+    default: siteContent.name,
+    template: `%s | ${siteContent.name}`,
   },
-  description: 'Aurora Labs delivers modern digital solutions and human-centered experiences.',
+  description: siteContent.footer.tagline,
 }
-
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Services', href: '/services' },
-  { name: 'Contact', href: '/contact' },
-]
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -38,14 +32,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             >
               <Link
                 href="/"
-                aria-label="Aurora Labs home"
+                aria-label={`${siteContent.name} home`}
                 style={{
                   fontWeight: 700,
                   fontSize: '1.25rem',
                   letterSpacing: '-0.01em',
                 }}
               >
-                Aurora Labs
+                {siteContent.name}
               </Link>
               <ul
                 style={{
@@ -55,8 +49,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   listStyle: 'none',
                 }}
               >
-                {navigation.map((item) => (
-                  <li key={item.name}>
+                {siteContent.navigation.map((item) => (
+                  <li key={item.label}>
                     <Link
                       href={item.href}
                       style={{
@@ -66,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         fontWeight: 500,
                       }}
                     >
-                      {item.name}
+                      {item.label}
                     </Link>
                   </li>
                 ))}
@@ -93,10 +87,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }}
           >
             <div>
-              <strong>Aurora Labs</strong>
-              <p style={{ color: 'var(--color-gray-600)' }}>
-                Crafting thoughtful digital products for forward-thinking brands.
-              </p>
+              <strong>{siteContent.name}</strong>
+              <p style={{ color: 'var(--color-gray-600)' }}>{siteContent.footer.tagline}</p>
             </div>
             <nav aria-label="Footer">
               <ul
@@ -107,8 +99,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   listStyle: 'none',
                 }}
               >
-                {navigation.map((item) => (
-                  <li key={item.name}>
+                {siteContent.navigation.map((item) => (
+                  <li key={item.label}>
                     <Link
                       href={item.href}
                       style={{
@@ -116,14 +108,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         fontWeight: 500,
                       }}
                     >
-                      {item.name}
+                      {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
             <p style={{ color: 'var(--color-gray-500)', fontSize: '0.875rem' }}>
-              © {new Date().getFullYear()} Aurora Labs. All rights reserved.
+              © {new Date().getFullYear()} {siteContent.footer.legalText}
             </p>
           </div>
         </footer>
