@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Site Logo</title>
+  <desc id="desc">Stylized monogram used as the site logo</desc>
+  <rect width="120" height="120" rx="16" fill="#0f172a" />
+  <text
+    x="50%"
+    y="50%"
+    font-family="'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="56"
+    font-weight="700"
+    fill="#f8fafc"
+    text-anchor="middle"
+    dominant-baseline="central"
+  >SEO</text>
+</svg>
